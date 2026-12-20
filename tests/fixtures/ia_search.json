@@ -1,0 +1,4 @@
+{"responseHeader": {"status": 0}, "response": {"numFound": 2, "start": 0, "docs": [
+  {"identifier": "donquijote00cerv", "title": "Don Quijote", "creator": "Miguel de Cervantes", "language": "spa", "year": "1905"},
+  {"identifier": "sinformato01", "title": "Otro libro", "creator": ["A. Autor"], "language": ["eng"], "year": "1990"}
+]}}
