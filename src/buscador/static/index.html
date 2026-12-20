@@ -2,7 +2,87 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscador de libros EPUB y PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/estilos.css">
 </head>
-<body></body>
+<body>
+<main class="pagina">
+  <header class="cabecera">
+    <h1>Buscador de libros</h1>
+    <p class="lema">EPUB y PDF de bibliotecas abiertas, con conversión entre formatos.</p>
+  </header>
+
+  <form id="form-busqueda" class="busqueda" role="search">
+    <label class="sr-only" for="q">Título, autor, tema o ISBN</label>
+    <input id="q" name="q" type="search" placeholder="Título, autor, tema o ISBN" autocomplete="off" autofocus>
+    <button id="buscar" type="submit" class="boton primario">Buscar</button>
+
+    <div class="filtros">
+      <label class="campo" for="idioma">Idioma
+        <select id="idioma">
+          <option value="">Cualquiera</option>
+          <option value="es">Español</option>
+          <option value="en">Inglés</option>
+          <option value="fr">Francés</option>
+          <option value="de">Alemán</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Portugués</option>
+          <option value="ca">Catalán</option>
+          <option value="la">Latín</option>
+        </select>
+      </label>
+      <fieldset class="campo">
+        <legend>Formato</legend>
+        <label><input type="radio" name="formato" value="" checked> Cualquiera</label>
+        <label><input type="radio" name="formato" value="epub"> EPUB</label>
+        <label><input type="radio" name="formato" value="pdf"> PDF</label>
+      </fieldset>
+    </div>
+
+    <fieldset class="fuentes">
+      <legend>Fuentes</legend>
+      <div id="fuentes" class="chips">
+        <label class="chip"><input type="checkbox" checked value="Project Gutenberg"> Project Gutenberg</label>
+        <label class="chip"><input type="checkbox" checked value="Internet Archive"> Internet Archive</label>
+        <label class="chip"><input type="checkbox" checked value="Open Library"> Open Library</label>
+        <label class="chip"><input type="checkbox" checked value="Google Books"> Google Books</label>
+        <label class="chip"><input type="checkbox" checked value="OAPEN"> OAPEN</label>
+        <label class="chip"><input type="checkbox" checked value="DOAB"> DOAB</label>
+        <label class="chip"><input type="checkbox" checked value="Wikisource"> Wikisource</label>
+      </div>
+      <label class="web">
+        <input id="web" type="checkbox"> Incluir búsqueda web <span class="etiqueta aviso">sin verificar</span>
+      </label>
+      <p id="web-nota" class="nota">Busca archivos sueltos en toda la web. No puedo comprobar que sean legales ni que sean el libro correcto.</p>
+    </fieldset>
+  </form>
+
+  <section id="estado" class="estado" aria-label="Estado de la herramienta">
+    <h2>Estado</h2>
+    <ul>
+      <li id="estado-calibre"><span class="punto"></span> Calibre (conversión): comprobando…</li>
+      <li id="estado-web"><span class="punto"></span> Búsqueda web: comprobando…</li>
+      <li><span class="punto ok"></span> Fuentes con descarga: Gutenberg, Internet Archive, Google Books, OAPEN, DOAB, Wikisource</li>
+    </ul>
+  </section>
+
+  <section class="ejemplos" aria-label="Búsquedas de ejemplo">
+    <h2>Prueba con</h2>
+    <div id="ejemplos" class="chips">
+      <button type="button" class="chip boton-chip" data-q="Don Quijote">Don Quijote</button>
+      <button type="button" class="chip boton-chip" data-q="Julio Verne">Julio Verne</button>
+      <button type="button" class="chip boton-chip" data-q="cálculo diferencial">cálculo diferencial</button>
+    </div>
+  </section>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <section id="resultados" aria-label="Resultados"></section>
+  <section id="externos" aria-label="Buscar también en"></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
 </html>
