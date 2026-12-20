@@ -87,3 +87,14 @@ def test_enlaces_externos_codifican_la_consulta():
     for e in enlaces:
         assert " " not in e["url"]
         assert consulta in httpx.URL(e["url"]).params.values()
+
+
+async def test_descarta_enlaces_que_no_son_http():
+    """Un enlace `javascript:` de una fuente ajena ejecutaría código al pulsarlo en la página."""
+    malo = Resultado(
+        "Libro", ["Ana Pérez"], "A", "javascript:alert(1)",
+        [Archivo("pdf", "javascript:alert(1)", "A"), Archivo("pdf", "https://x/ok.pdf", "A")],
+    )
+    r = await buscar([Falsa("A", [malo])])
+    assert r.grupos[0].paginas == {}
+    assert [a.url for a in r.grupos[0].archivos] == ["https://x/ok.pdf"]

@@ -1,6 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+const urlSegura = (url) => /^https?:\/\//i.test(url);
 let estado = { calibre: false, web: false, fuentes: [] };
 
 // Crea nodos con textContent: los datos de las fuentes nunca se interpretan como HTML.
@@ -129,6 +130,7 @@ async function descargarYConvertir(boton, mensaje, grupo, formato, destino) {
 
 function pintarFicha(grupo) {
   const mensaje = el("p", { class: "progreso", role: "status" });
+  grupo = { ...grupo, archivos: grupo.archivos.filter((a) => urlSegura(a.url)) };
   const formatos = [...new Set(grupo.archivos.map((a) => a.formato))];
   const datos = [grupo.idioma, grupo.anio, grupo.isbn && "ISBN " + grupo.isbn].filter(Boolean).join(" · ");
   const acciones = el("div", { class: "acciones" });
@@ -153,6 +155,7 @@ function pintarFicha(grupo) {
     agregar(acciones, convertir);
   }
   for (const [fuente, url] of Object.entries(grupo.paginas)) {
+    if (!urlSegura(url)) continue;
     agregar(acciones, el("a", { class: "boton", href: url, target: "_blank", rel: "noopener noreferrer" }, "Ver página (" + fuente + ")"));
   }
 
@@ -178,7 +181,7 @@ function pintarExternos(enlaces) {
   if (!enlaces.length) return;
   agregar(caja,
     el("h2", {}, "Buscar también en"),
-    el("ul", {}, enlaces.map((e) => el("li", {}, el("a", { href: e.url, target: "_blank", rel: "noopener noreferrer" }, e.nombre)))),
+    el("ul", {}, enlaces.filter((e) => urlSegura(e.url)).map((e) => el("li", {}, el("a", { href: e.url, target: "_blank", rel: "noopener noreferrer" }, e.nombre)))),
   );
 }
 

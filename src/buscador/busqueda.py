@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from urllib.parse import urlparse
 
 import httpx
 
@@ -21,6 +22,19 @@ class Filtros:
 class Respuesta:
     grupos: list[Grupo] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)
+
+
+def _es_http(url: str | None) -> bool:
+    return bool(url) and urlparse(url).scheme in ("http", "https")
+
+
+def _sanear(r: Resultado) -> Resultado:
+    """Quita enlaces que no sean http(s): un `javascript:` ajeno se ejecutaría al pulsarlo."""
+    return replace(
+        r,
+        pagina=r.pagina if _es_http(r.pagina) else None,
+        archivos=[a for a in r.archivos if _es_http(a.url)],
+    )
 
 
 def _filtrar(grupos: list[Grupo], filtros: Filtros) -> list[Grupo]:
@@ -57,7 +71,7 @@ async def buscar_todo(
         elif isinstance(salida, BaseException):
             raise salida
         else:
-            resultados.extend(salida)
+            resultados.extend(_sanear(r) for r in salida)
     grupos = ordenar(_filtrar(fusionar(resultados), filtros), consulta)
     return Respuesta(grupos, avisos)
 

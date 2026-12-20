@@ -58,3 +58,13 @@ def test_ordenar_prioriza_titulo_y_autor():
     grupos = fusionar([res("Cocina fácil", ["Ana Pérez"]), res("Veinte mil leguas", ["Julio Verne"], fuente="B")])
     ordenados = ordenar(grupos, "verne")
     assert ordenados[0].autores == ["Julio Verne"]
+
+
+def test_normalizar_conserva_escrituras_no_latinas():
+    assert normalizar("战争与和平") == "战争与和平"
+    assert normalizar("Война и мир!") != ""
+
+
+def test_no_fusiona_libros_distintos_con_titulos_no_latinos():
+    grupos = fusionar([res("战争与和平", []), res("红楼梦", [], fuente="B")])
+    assert len(grupos) == 2

@@ -67,3 +67,10 @@ def test_js_aplana_listas_anidadas_de_hijos(tmp_path):
     with c:
         js = c.get("/static/app.js").text
     assert "hijos.flat(Infinity)" in js
+
+
+def test_js_valida_el_esquema_de_los_enlaces(tmp_path):
+    c, _ = cliente(tmp_path)
+    with c:
+        js = c.get("/static/app.js").text
+    assert "urlSegura" in js and js.count("urlSegura(") >= 3

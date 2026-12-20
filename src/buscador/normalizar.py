@@ -12,7 +12,7 @@ def normalizar(texto: str) -> str:
     sin_tildes = "".join(
         c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c)
     )
-    solo_palabras = re.sub(r"[^a-z0-9]+", " ", sin_tildes.lower())
+    solo_palabras = re.sub(r"[\W_]+", " ", sin_tildes.casefold())
     return solo_palabras.strip()
 
 
