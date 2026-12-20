@@ -1,0 +1,27 @@
+# Copia este archivo como config.toml y quita el # de lo que quieras cambiar.
+
+# Carpetas (por defecto: ~/Libros/descargas y ~/Libros/convertidos)
+# carpeta_descargas = "~/Libros/descargas"
+# carpeta_convertidos = "~/Libros/convertidos"
+
+# Tiempo máximo por fuente, en segundos
+# timeout = 8
+# Resultados máximos que se piden a cada fuente
+# max_por_fuente = 10
+# Puerto local (la app solo escucha en 127.0.0.1)
+# puerto = 8000
+
+# Idiomas de Wikisource
+# wikisource_idiomas = ["es", "en"]
+
+# Búsqueda web opcional (B): necesita tu propia clave de Brave Search
+# [brave]
+# clave = ""
+
+# Google Books: la clave es opcional (sube el límite de uso)
+# [google_books]
+# clave = ""
+
+# Ruta de ebook-convert si no está en el PATH (Windows: C:\Program Files\Calibre2\ebook-convert.exe)
+# [calibre]
+# ruta = ""
