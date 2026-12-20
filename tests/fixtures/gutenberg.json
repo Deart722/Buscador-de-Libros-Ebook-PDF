@@ -1,0 +1,14 @@
+{"count": 3, "next": null, "previous": null, "results": [
+  {"id": 2000, "title": "Don Quijote",
+   "authors": [{"name": "Cervantes Saavedra, Miguel de", "birth_year": 1547, "death_year": 1616}],
+   "languages": ["es"],
+   "formats": {"application/epub+zip": "https://www.gutenberg.org/ebooks/2000.epub3.images",
+               "text/html": "https://www.gutenberg.org/ebooks/2000.html.images",
+               "application/pdf": "https://www.gutenberg.org/files/2000/2000-pdf.pdf"}},
+  {"id": 164, "title": "Veinte mil leguas de viaje submarino",
+   "authors": [{"name": "Verne, Jules", "birth_year": 1828, "death_year": 1905}],
+   "languages": ["es"],
+   "formats": {"application/epub+zip": "https://www.gutenberg.org/ebooks/164.epub3.images"}},
+  {"id": 99, "title": "Sin autor ni epub", "authors": [], "languages": ["en"],
+   "formats": {"text/plain": "https://www.gutenberg.org/ebooks/99.txt.utf-8"}}
+]}
