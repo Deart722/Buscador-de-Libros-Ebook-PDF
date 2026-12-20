@@ -50,3 +50,11 @@ def como_lista(valor) -> list:
     if valor is None:
         return []
     return valor if isinstance(valor, list) else [valor]
+
+
+USER_AGENT = "buscador-libros/0.1"
+
+
+def crear_cliente() -> httpx.AsyncClient:
+    """Cliente HTTP común: nombre genérico, sin datos personales."""
+    return httpx.AsyncClient(headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30.0)

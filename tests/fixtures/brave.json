@@ -1,0 +1,6 @@
+{"type": "search", "web": {"results": [
+  {"title": "Libro X (PDF)", "url": "https://universidad.example.edu/libros/x.pdf", "description": "Texto completo"},
+  {"title": "Página sobre X", "url": "https://blog.example.com/x", "description": "Reseña"},
+  {"title": "Copia en biblioteca sombra", "url": "https://libgen.example/book/1.pdf", "description": "No debe salir"},
+  {"title": "Epub directo", "url": "https://repo.example.org/files/y.EPUB?descargar=1", "description": "Otro"}
+]}}
