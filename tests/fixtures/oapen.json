@@ -1,0 +1,10 @@
+[{"uuid": "1", "name": "Libro abierto", "handle": "20.500.12657/1234",
+  "metadata": [{"key": "dc.title", "value": "Libro abierto"},
+               {"key": "dc.contributor.author", "value": "Ana Pérez"},
+               {"key": "dc.contributor.author", "value": "Luis Gómez"},
+               {"key": "dc.language", "value": "eng"},
+               {"key": "dc.date.issued", "value": "2019"},
+               {"key": "oapen.identifier.isbn", "value": "9781234567897"}],
+  "bitstreams": [{"name": "libro.pdf", "mimeType": "application/pdf",
+                  "retrieveLink": "/bitstream/handle/20.500.12657/1234/libro.pdf?sequence=1", "sizeBytes": 4096},
+                 {"name": "licencia.txt", "mimeType": "text/plain", "retrieveLink": "/bitstream/x.txt"}]}]
