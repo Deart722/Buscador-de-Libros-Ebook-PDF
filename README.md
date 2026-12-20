@@ -70,3 +70,7 @@ pytest
 ```
 
 El diseño y el plan están en `docs/superpowers/`.
+
+## Licencia
+
+[MIT](LICENSE).
